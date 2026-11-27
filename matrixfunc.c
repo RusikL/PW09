@@ -2,27 +2,55 @@
 
 int readNumber(int *number)
 {
-    int status;
     int ch;
+    int value = 0;
+    int sign = 1;
+    int digits = 0;
     int correct = 1;
 
-    status = scanf("%d", number);
+    ch = getchar();
 
-    if (status == EOF)
-        return 0;
+    while (ch == ' ' || ch == '\t')
+        ch = getchar();
 
-    while ((ch = getchar()) != '\n' && ch != EOF)
+    if (ch == '-')
+    {
+        sign = -1;
+        ch = getchar();
+    }
+    else if (ch == '+')
+    {
+        ch = getchar();
+    }
+
+    while (ch >= '0' && ch <= '9')
+    {
+        digits++;
+
+        if (value <= 10000)
+            value = value * 10 + (ch - '0');
+
+        if (value > 10000)
+            correct = 0;
+
+        ch = getchar();
+    }
+
+    while (ch != '\n' && ch != EOF)
     {
         if (ch != ' ' && ch != '\t')
             correct = 0;
+
+        ch = getchar();
     }
 
-    if (status == 1 && correct == 1)
-        return 1;
+    if (digits == 0 || correct == 0)
+        return 0;
 
-    return 0;
+    *number = value * sign;
+
+    return 1;
 }
-
 int setSize(size_t *rows, size_t *cols)
 {
     int r, c;
